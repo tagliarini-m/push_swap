@@ -1,0 +1,36 @@
+
+
+
+
+lista duplamente linkada duplamente ligada ou não?
+
+//	linked list
+int		value
+t_node	*next
+
+//	doubly linked list
+t_node	*previous
+int		value
+t_node	*next
+
+
+oque deve entrar na lista?
+
+
+
+ele inplementa uma split que adiciona NULL no primeiro valor (para uma doubly linked list)
+nessa split dele ele usa uma static variable pra salvar o "cursor" (que anda pelas palavras, salva a posição para avaliar as proximas palavras ~35:00)
+
+stack_init //basicamente ja fiz
+
+após validas eu posso adicionar o valor a um node
+append_node(stack, valor)
+cria um node, atribui o valor ao node.value e NULL ao node.next
+para criar o primeiro node vc verifica se stack == NULL, aloca NULL ao previous e i value
+os proximos nodes atribui o value, NULL ao next e o node anterior ao previous
+
+
+
+
+
+
