@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Werror -Wextra
+CFLAGS = -Wall -Werror -Wextra -g
 
 SRCS = src/main.c \
 		src/operations.c \
@@ -11,6 +11,8 @@ SRCS = src/main.c \
 		src/validations.c \
 		src/validations_utils.c \
 		src/validations_utils_utils.c \
+		src/sort_to_five.c \
+		src/sort_to_five_utils.c \
 
 OBJS = $(SRCS:.c=.o)
 
