@@ -7,25 +7,24 @@ CFLAGS = -Wall -Werror -Wextra
 SRCS = main.c \
        operations.c \
        operations_id.c \
-	   utils.c
+	   utils.c \
+	   utils_utils.c \
+	   validations.c \
+	   validations_utils.c \
+	   validations_utils_utils.c \
 
 OBJS = $(SRCS:.c=.o)
 
-# Configuração da Libft (caminho relativo: um nível acima)
 LIBFT_DIR = ../libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
-# Includes: Procura headers na pasta atual (.) e na libft
 INCLUDES = -I. -I$(LIBFT_DIR)
 
 all: $(NAME)
 
-# Regra para compilar a libft
-# O make entra (-C) na pasta ../libft e executa o make de lá
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-# Cria o executável push_swap dentro da pasta src
 $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft -o $(NAME)
 
