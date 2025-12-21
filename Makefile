@@ -3,18 +3,18 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Werror -Wextra
 
-SRCS = main.c \
-       operations.c \
-       operations_id.c \
-	   utils.c \
-	   utils_utils.c \
-	   validations.c \
-	   validations_utils.c \
-	   validations_utils_utils.c \
+SRCS = src/main.c \
+		src/operations.c \
+		src/operations_id.c \
+		src/utils.c \
+		src/utils_utils.c \
+		src/validations.c \
+		src/validations_utils.c \
+		src/validations_utils_utils.c \
 
 OBJS = $(SRCS:.c=.o)
 
-LIBFT_DIR = ../libft
+LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
 INCLUDES = -I. -I$(LIBFT_DIR)
