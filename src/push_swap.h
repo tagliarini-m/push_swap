@@ -6,7 +6,7 @@
 /*   By: mgomes-t <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 19:11:12 by mgomes-t          #+#    #+#             */
-/*   Updated: 2025/12/20 23:18:41 by mgomes-t         ###   ########.fr       */
+/*   Updated: 2025/12/21 01:04:43 by mgomes-t         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,9 +55,5 @@ t_stack	*create_node(int value);
 void	free_stack(t_stack **stack);
 void	free_array(char **arr);
 int		count_args(char **arr);
-
-
-
-
 
 #endif
