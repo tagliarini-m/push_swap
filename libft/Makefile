@@ -62,18 +62,18 @@ endif
 all: ${NAME}
 
 $(NAME): $(OBJ)
-	ar rcs $(NAME) $(OBJ)
+	@ar rcs $(NAME) $(OBJ)
 
 bonus: all
 
 %.o: %.c
-	${CC} ${CC_FLAGS} -c $< -o $@
+	@${CC} ${CC_FLAGS} -c $< -o $@
 
 clean:
-	$(RM) $(OBJ) $(OBJ_BONUS)
+	@$(RM) $(OBJ) $(OBJ_BONUS)
 
 fclean: clean
-	$(RM) $(NAME)
+	@$(RM) $(NAME)
 
 re: fclean all
 
