@@ -6,7 +6,7 @@
 /*   By: mgomes-t <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 19:36:06 by mgomes-t          #+#    #+#             */
-/*   Updated: 2025/12/13 00:00:21 by mgomes-t         ###   ########.fr       */
+/*   Updated: 2025/12/20 19:56:36 by mgomes-t         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,13 @@ t_stack	*remove_first_node(t_stack **stack)
 		temp->next->prev = NULL;
 		*stack = (*stack)->next;
 	}
+	else
+	{
+		*stack = NULL;
+	}
+
 	temp->next = NULL;
+	temp->prev = NULL;
 	return (temp);
 }
 
@@ -66,11 +72,10 @@ void	push(t_stack **src, t_stack **dest)
 
 	if (!src || !*src)
 		return ;
-	// salva o primeiro node
-	temp = *src;
 
-	// arruma a source
+	temp = *src;
 	*src = (*src)->next;
+
 	if (*src)
 		(*src)->prev = NULL;
 
@@ -84,13 +89,13 @@ void	push(t_stack **src, t_stack **dest)
 
 void	rotate(t_stack **stack)
 {
-	t_stack	*temp;
 	t_stack	*node_to_remove;
 
-	temp = *stack;
-	node_to_remove = remove_first_node(&temp);
-	add_node_back(&temp, node_to_remove);
-	*stack = temp;
+	if (!*stack || !stack || !(*stack)->next)
+		return ;
+
+	node_to_remove = remove_first_node(stack);
+	add_node_back(stack, node_to_remove);
 }
 
 
@@ -103,6 +108,7 @@ void	reverse_rotate(t_stack **stack)
 	node_to_remove = remove_last_node(temp);
 	add_node_front(&temp, node_to_remove);
 	*stack = temp;
+
 }
 
 

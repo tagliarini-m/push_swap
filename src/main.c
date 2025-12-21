@@ -248,60 +248,39 @@ t_stack	*process_args(int argc, char **argv)
 	return (stack);
 }
 
-/* Função para printar a stack (debug) */
-void	print_stack(t_stack *stack)
+int is_sorted(t_stack *stack)
 {
-	while (stack)
-	{
-		printf("%d\n", stack->value);
-		stack = stack->next;
-	}
-	printf("--\n");
+    while (stack && stack->next)
+    {
+        if (stack->value > stack->next->value)
+            return (0);
+        stack = stack->next;
+    }
+    return (1);
 }
 
 int	main(int argc, char **argv)
 {
 	t_stack	*a;
 	t_stack	*b;
-	t_stack	*temp;
 
 	if (argc < 2)
 		return (0);
 
-	temp = process_args(argc, argv);
+	a = process_args(argc, argv);
 	if (!a)
 	{
 		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
 
+	b = NULL;
+	if (is_sorted(a) == 0)
+		sort(&a, &b);
 
-
-	b = ft_calloc(1, sizeof(t_stack));
-	a = ft_calloc(1, sizeof(t_stack));
-
-	/* fazer o radix*/
-
-	/*	mano voce precisa fazer um loop que vai percorrer todos os bits de um int (32)
-		e se parar entre 0 e 1 separar entre stack a e stack b							*/
-	int	i = 32;
-
-		while (temp->value)
-		{
-			if (temp->value << i == 0)
-			{
-				push(&temp, &a);
-			}
-			if (temp->value == 1)
-			{
-				push(&temp, &b);
-			}
-			i--;
-		}
-
-
-	/*liberar a memória */
 	free_stack(&a);
-
+	free_stack(&b);
 	return (0);
 }
+
+

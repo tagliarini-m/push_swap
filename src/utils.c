@@ -6,7 +6,7 @@
 /*   By: mgomes-t <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 23:55:00 by mgomes-t          #+#    #+#             */
-/*   Updated: 2025/12/18 21:04:22 by mgomes-t         ###   ########.fr       */
+/*   Updated: 2025/12/20 21:34:53 by mgomes-t         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,54 +49,91 @@ void	add_node_front(t_stack **stack, t_stack *new_node)
 	*stack = new_node;
 }
 
+int	ft_lstsize_safe(t_stack *lst)
+{
+	int	count;
 
-// Use um contador (size) para repetir a operação tantas vezes quantos números existirem na pilha
+	count = 0;
+	while (lst != NULL)
+	{
+		lst = lst->next;
+		count++;
+	}
+	return (count);
+}
 
-t_stack	*check_stack(t_stack **a, t_stack **b, int i)
+void	check_stack(t_stack **a, t_stack **b, int i)
 {
 	int	j;
 	int	size;
+	t_stack *temp;
 
-	size = ft_lstsize(a);
+	size = ft_lstsize_safe(*a);
 	j= 0;
 	while (j < size)
 	{
-		if (((*(a->value) >> i) & 1) == 0)
-			rotate(&a);
-		if (((a->value >> i) & 1) == 1)
-			push(&a, &b);
+		temp = *a;
+		if (((temp->index >> i) & 1) == 0)
+			pb(a, b, 'b');
+		else
+			ra(a, 'a');
 		j++;
 	}
 }
 
-t_stack	*sort(t_stack **a, t_stack **b)
+void	index_stack(t_stack **stack)
+{
+	t_stack	*head;
+	t_stack	*current;
+	int 	match;
+
+	head = *stack;
+	while (head)
+	{
+		match = 0;
+		current = *stack;
+		while(current)
+		{
+			if (head->value > current->value)
+				match++;
+			current = current->next;
+		}
+		head->index = match;
+		head = head->next;
+	}
+}
+void	sort(t_stack **a, t_stack **b)
 {
 	int	i;
-	int	j;
 	int	size;
-	int	size_b;
+	int	max_bits;
 
-	size = ft_lstsize(a);
+	size = ft_lstsize_safe(*a);
+	index_stack(a);
+
+	max_bits = 0;
+
+	while (((size - 1) >> max_bits) != 0)
+		max_bits++;
+
 	i = 0;
-	j = 0;
-
-	while(i < 32)
+	while(i < max_bits)
 	{
-		// while (j < size)
-		// {
-		// 	if (((a->value >> i) & 1) == 0)
-		// 		rotate(&a);
-		// 	if (((a->value >> i) & 1) == 1)
-		// 		push(&a, &b);
-		// 	j++;
-		// }
-		while (ft_lstsize(size_b) > 0)
-		{
-			push(b, a);
-			size_b--;
-		}
+		check_stack(a, b, i);
+		while (ft_lstsize_safe(*b) > 0)
+			pa(b, a, 'a');
 		i++;
 	}
-
-
 }
+
+
+
+
+
+
+
+
+
+
+
+
